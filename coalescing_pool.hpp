@@ -15,7 +15,6 @@
 
 #include <algorithm>
 #include <cstring>
-#include <functional>
 #include <iosfwd>
 #include <iterator>
 #include <memory>
@@ -445,7 +444,6 @@ private:
     size_type blocksize_;
 
     struct compare_locations
-        : public ::std::binary_function<const blocks&, const blocks&, bool>
     {
         bool operator() (const blocks& l, const blocks& r) const {
             return l.b_ != r.b_ ? l.b_ < r.b_ : l.e_ < r.e_;
@@ -461,7 +459,6 @@ private:
     };
 
     struct compare_extents
-        : public ::std::binary_function<const blocks&, const blocks&, bool>
     {
         bool operator() (const blocks& l, const blocks& r) const {
             const size_type ln = l.nelems(), rn = r.nelems();
