@@ -1,27 +1,32 @@
+# See https://circleci.com/docs/2.0/reusing-config/
 version: 2.1
 
 jobs:
-  "CI":
+  test:
     docker:
-      - image: "cimg/base:2021.04"
+      - image: cimg/base:stable
+    resource_class: small
     steps:
       - checkout
       - run:
           name: Dependencies
           command: |
-            sudo apt-get update
-            sudo apt-get install -y g++-10 libboost-dev valgrind
+            sudo apt -qq update
+            sudo apt -qq install -y g++ libboost-dev make time valgrind
       - run:
           name: Build
-          command: CXX=g++-10 make
+          command: |
+            make
       - run:
           name: Test
-          command: CXX=g++-10 make check
+          command: |
+            make check
       - run:
           name: Valgrind
-          command: CXX=g++-10 make check-valgrind
+          command: |
+            make check-valgrind
 
 workflows:
   build:
     jobs:
-      - "CI"
+      - test
