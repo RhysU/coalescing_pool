@@ -3,7 +3,7 @@
 PROGS := test_coalescing_pool
 all: $(PROGS)
 
-CXXFLAGS += -g -Wall -Wextra -Wunused -ansi -pedantic
+CXXFLAGS += -g -Wall -Wextra -Wunused -std=c++11 -pedantic
 
 check: test_coalescing_pool
 	./test_coalescing_pool --log_level=test_suite
