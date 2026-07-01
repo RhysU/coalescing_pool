@@ -232,3 +232,20 @@ BOOST_AUTO_TEST_CASE( begin_end_rbegin_rend )
     BOOST_CHECK(*r++ == 0);
     BOOST_CHECK(r == b.rend());
 }
+
+BOOST_AUTO_TEST_CASE( zero )
+{
+    coalescing_pool<double> p(4);
+    coalescing_pool<double>::blocks b = p.acquire(2);
+    BOOST_REQUIRE_GT(b.nelems(), 0U);
+
+    // Dirty every element within the block
+    coalescing_pool<double>::iterator i = b.begin();
+    for (double v = 1; i != b.end(); ++i, ++v) *i = v;
+
+    // Zeroing must clear the entire block
+    b.zero();
+    for (i = b.begin(); i != b.end(); ++i) BOOST_CHECK_EQUAL(*i, 0.0);
+
+    p.release(b);
+}
